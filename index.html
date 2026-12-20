@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>work</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23000'/%3E%3Ccircle cx='24' cy='24' r='15' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M16.5 24.5l5.5 5.5 10-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--card:#111;--ink:#fff;--mute:#a8a8a8;--line:#454545;--acc:#fff;--on:#000;--red:#ff5252;box-sizing:border-box}
+html[data-t="light"]{--bg:#fff;--card:#f3f3f3;--ink:#000;--mute:#585858;--line:#b9b9b9;--acc:#000;--on:#fff;--red:#d32f2f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;animation:none!important;transition:none!important}
+html{touch-action:manipulation;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.35;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:21px;font-weight:700}
+#clk{font-size:19px;font-weight:600;flex:none}
+main{max-width:560px;margin:0 auto;padding:4px 14px 12px}
+h2{font-size:21px;margin:6px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px}.row>*{min-width:0}.grow{flex:1;min-width:0}
+.name{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.sub{color:var(--mute);font-size:13px}
+.big{font-size:30px;font-weight:700;line-height:1.1}
+.empty{color:var(--mute);text-align:center;padding:22px 6px}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--mute);border-radius:10px;padding:10px 11px;width:100%;min-width:0;max-width:100%}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+input::-webkit-calendar-picker-indicator{opacity:1}
+button{background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:10px 15px;font-weight:600;cursor:pointer}
+button:active{opacity:.7}
+button.ghost,.chip{background:transparent;color:var(--ink);border:1.5px solid var(--mute)}
+.chip{padding:7px 13px;border-radius:20px;font-size:15px;font-weight:500}
+.chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.g2>*{width:100%}
+.x{font-size:0;padding:6px 10px;border-radius:9px;background:transparent;border:1.5px solid var(--red);color:var(--red);flex:none}
+.x::after{content:"Remove";font-size:13px;font-weight:700}
+.chk{width:26px;height:26px;accent-color:var(--acc);flex:none}
+.done .name{text-decoration:line-through;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;width:100%}
+.tile .big{font-size:32px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.srow:last-child{border:0}
+.srow select{width:auto;max-width:150px}
+.sw{position:relative;width:48px;height:28px;flex:none;display:block}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;z-index:2}
+.sw b{position:absolute;inset:0;background:var(--line);border-radius:28px}
+.sw b:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.sw input:checked+b{background:var(--acc)}.sw input:checked+b:after{left:23px}
+.day{width:40px;height:40px;padding:0;border-radius:50%;font-size:14px}
+#menu{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#menu.on{display:flex}
+.mt{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+#ml{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 24px 14px;overflow-y:auto}
+.mi{display:flex;align-items:center;gap:14px;background:transparent;color:var(--ink);font-size:30px;font-weight:600;text-align:left;padding:8px 0;border-radius:0;width:100%}
+.mi .ic{font-size:20px;width:30px;text-align:center}
+.mb2{display:flex;gap:10px;padding:10px 18px calc(16px + env(safe-area-inset-bottom,0px))}.mb2 button{flex:1}
+#ring{position:fixed;inset:0;z-index:30;background:var(--acc);color:var(--on);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
+#ring.on{display:flex}#rgt{font-size:64px;font-weight:700}#rgl{font-size:26px;font-weight:600}
+#ring button{background:var(--on);color:var(--acc);font-size:22px;padding:14px 44px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:40;padding:24px}#dlg.on{display:flex}
+.dbox{background:var(--card);color:var(--ink);border:1.5px solid var(--mute);border-radius:16px;padding:20px;max-width:340px;width:100%;font-size:18px}
+#dyes{background:var(--red);color:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;display:none;z-index:50;max-width:88%;text-align:center}#toast.on{display:block}
+.ib{padding:7px 9px;line-height:1;font-size:18px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav button{flex:1;background:transparent;color:var(--mute);border-radius:0;padding:8px 0 9px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button span{font-size:20px;line-height:1.1}
+nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="var(--on)"/><rect x="1" y="1" width="46" height="46" rx="10" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="24" cy="24" r="14" fill="none" stroke="var(--ink)" stroke-width="3.2"/><path d="M16.5 24.5l5.5 5.5 10-11" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 48 48"><use href="#lg"/></svg>work</div><div style="text-align:right;flex:none"><div id="clk"></div><div id="dte" class="sub"></div></div><div id="hbtns" class="row" style="gap:6px;flex:none"><button class="ghost ib" data-p="bin" aria-label="Recycle bin">♻️</button><button class="ghost ib" data-p="set" aria-label="Settings">⚙️</button></div></header>
+<main id="pg"></main>
+<nav id="tabs"></nav>
+<div id="ring"><div id="rgt"></div><div id="rgl"></div><button id="rs">Stop</button></div>
+<div id="dlg"><div class="dbox"><div id="dtxt"></div><div class="g2"><button class="ghost" id="dno">Cancel</button><button id="dyes">Remove</button></div></div></div>
+<div id="toast"></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var D={tasks:[],rem:[],alarms:[],notes:[],bin:[],set:{}};
+try{var raw=localStorage.getItem("work_data");if(raw)D=Object.assign(D,JSON.parse(raw))}catch(e){}
+var ST=D.set=D.set||{},PAGE="home",NT=null;
+function save(){try{localStorage.setItem("work_data",JSON.stringify(D))}catch(e){say("Storage is full")}syncSoon()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return String(n).padStart(2,"0")}
+function dk(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pdt(s){return s?new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)):null}
+function t0d(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function tf(o){if(ST.tf==="12")o.hour12=true;else if(ST.tf==="24")o.hour12=false;return o}
+function hhmm(d){return d.toLocaleTimeString([],tf({hour:"2-digit",minute:"2-digit"}))}
+function wd(d){var o={weekday:"short",day:"numeric",month:"short"};if(d.getFullYear()!==new Date().getFullYear())o.year="numeric";return d.toLocaleDateString(undefined,o)}
+function dlabel(d){var k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t0d())/864e5);return k===0?"Today · "+wd(d):k===1?"Tomorrow · "+wd(d):wd(d)}
+function dayName(v){var d=pdt(v);return d?d.toLocaleDateString(undefined,{weekday:"long"}):""}
+function left(ms){if(ms<=0)return"now";var m=Math.floor(ms/6e4);if(m<1)return"in under a minute";if(m<60)return"in "+m+" min";var h=Math.floor(m/60);if(h<24)return"in "+h+" h "+(m%60)+" min";return"in "+Math.floor(h/24)+" d "+(h%24)+" h"}
+function I(id,ph,t,v){return '<input id="'+id+'" placeholder="'+ph+'"'+(t?' type="'+t+'"':"")+(v!=null?' value="'+esc(v)+'"':"")+'>'}
+function V(h){$("pg").innerHTML=h}
+function hap(n){if(ST.hap!==false&&navigator.vibrate)navigator.vibrate(n)}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button,.chip,.sw"))hap(8)},true);
+/* dialogs */
+var AF=null;
+function ask(m,fn){AF=fn;$("dtxt").textContent=m;$("dyes").textContent=(m.split(" ")[0]||"Yes").replace(/[^A-Za-z]/g,"")||"Yes";$("dlg").classList.add("on")}
+$("dno").onclick=function(){AF=null;$("dlg").classList.remove("on")};
+$("dyes").onclick=function(){var f=AF;AF=null;$("dlg").classList.remove("on");if(f)f()};
+function say(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(say.t);say.t=setTimeout(function(){t.classList.remove("on")},2600)}
+/* recycle bin */
+D.bin=D.bin||[];
+var BK={tk:["✅","Task"],tks:["✅","Done tasks"],rm:["🔔","Reminder"],al:["⏰","Alarm"],nt:["📝","Note"]};
+function trash(k,l,d){D.bin.unshift({id:uid(),k:k,l:String(l||"").slice(0,60),d:d,t:Date.now()});save()}
+function restore(b){var d=b.d,k=b.k;if(k==="tk")D.tasks.push(d);else if(k==="tks")D.tasks=D.tasks.concat(d);else if(k==="rm")D.rem.push(d);else if(k==="al")D.alarms.push(d);else if(k==="nt")D.notes.unshift(d);D.bin=D.bin.filter(function(x){return x.id!==b.id});save();say("Restored");pBin()}
+function pBin(){var L=D.bin;PAGE="bin";V('<h2>Recycle bin</h2><div class="sub" style="margin-bottom:8px">Removed items stay here until you delete them yourself.</div>'+(L.length?L.map(function(b){var K=BK[b.k]||["🗑️","Item"],d=new Date(b.t);return '<div class="card row"><div style="font-size:26px">'+K[0]+'</div><div class="grow"><div class="name">'+esc(b.l||K[1])+'</div><div class="sub">'+K[1]+" · removed "+d.toLocaleDateString()+" "+hhmm(d)+'</div></div><button class="chip" data-br="'+b.id+'">Restore</button><button class="x" data-bd="'+b.id+'" aria-label="Delete forever"></button></div>'}).join("")+'<button class="ghost" id="be" style="width:100%;color:var(--red);border-color:var(--red)">Empty recycle bin</button>':'<div class="empty">The recycle bin is empty.</div>'));
+ var p=$("pg");p.oninput=p.onchange=null;
+ p.onclick=function(e){var t=e.target,d=t.dataset;
+  if(d.br){var x=L.find(function(y){return y.id===d.br});if(x)restore(x)}
+  else if(d.bd)ask("Delete this forever? You cannot get it back.",function(){D.bin=D.bin.filter(function(y){return y.id!==d.bd});save();pBin()});
+  else if(t.id==="be")ask("Empty the recycle bin? Everything in it is gone for good.",function(){D.bin=[];save();pBin()})}}
+/* alarm sound + ring */
+var ctx=null,RT=null;
+function unlock(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume()}catch(e){}}
+function beep(){var v=(ST.vol==null?80:ST.vol)/100;try{unlock();var P={beep:[880,"square",.25],chime:[1175,"sine",.5],siren:[700,"sawtooth",.45],soft:[520,"sine",.4]}[ST.tone]||[880,"square",.25],o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=P[1];o.frequency.setValueAtTime(P[0],t);if(ST.tone==="siren")o.frequency.linearRampToValueAtTime(1000,t+.4);g.gain.value=.3*v;o.connect(g);g.connect(ctx.destination);o.start();o.stop(t+P[2])}catch(e){}if(ST.vib!==false&&navigator.vibrate)navigator.vibrate(300)}
+function ring(a,b){$("rgt").textContent=a;$("rgl").textContent=b||"";$("ring").classList.add("on");beep();clearInterval(RT);RT=setInterval(beep,900)}
+$("rs").onclick=function(){clearInterval(RT);$("ring").classList.remove("on")};
+/* time engine */
+var RPT=[["none","Once"],["daily","Every day"],["weekly","Every week"],["monthly","Every month"],["yearly","Every year"]],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function rmBase(x){var a=x.d.split("-"),b=x.tm.split(":");return new Date(+a[0],+a[1]-1,+a[2],+b[0],+b[1])}
+function rmAdv(d,r){var n=new Date(d);if(r==="daily")n.setDate(n.getDate()+1);else if(r==="weekly")n.setDate(n.getDate()+7);else if(r==="monthly")n.setMonth(n.getMonth()+1);else if(r==="yearly")n.setFullYear(n.getFullYear()+1);return n}
+function rmNext(x,now){var n=rmBase(x),g=0;if(x.r==="none")return n>now?n:null;while(n<=now&&g++<4000)n=rmAdv(n,x.r);return n>now?n:null}
+function rmPrev(x,now){var p=rmBase(x),g=0;if(p>now)return null;if(x.r==="none")return p;for(;;){var m=rmAdv(p,x.r);if(m>now||++g>4000)break;p=m}return p}
+function alNext(a,now){var p=a.t.split(":"),n,i;for(i=0;i<8;i++){n=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,+p[0],+p[1]);if(n>now&&(!a.d||!a.d.length||a.d.indexOf(n.getDay())>=0))return n}return null}
+function tdDue(x){var d=pdt(x.u);if(x.tm){var p=x.tm.split(":");return new Date(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1])}return new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,59,59)}
+function agenda(){var now=new Date(),A=[];
+ D.rem.forEach(function(x){if(x.off)return;var n=rmNext(x,now);if(n)A.push({t:n.getTime(),i:"🔔",s:x.t,p:"rem",w:dlabel(n)+" "+hhmm(n)})});
+ D.alarms.forEach(function(a){if(!a.on)return;var n=alNext(a,now);if(n)A.push({t:n.getTime(),i:"⏰",s:a.l||"Alarm",p:"alarm",w:dlabel(n)+" "+hhmm(n)})});
+ D.tasks.forEach(function(x){if(x.d||!x.u)return;var n=tdDue(x);A.push({t:n.getTime(),i:"✅",s:x.t,p:"tasks",w:dlabel(n)+(x.tm?" "+hhmm(n):"")})});
+ return A.sort(function(a,b){return a.t-b.t})}
+function stats(){var now=new Date();return{tasks:D.tasks.filter(function(x){return !x.d}).length,rem:D.rem.filter(function(x){return !x.off&&rmNext(x,now)}).length,al:D.alarms.filter(function(a){return a.on}).length,nt:D.notes.length}}
+function cdTick(){document.querySelectorAll("[data-cd]").forEach(function(o){var ms=+o.dataset.cd-Date.now();o.textContent=ms<=0?"Overdue":left(ms)})}
+function rmCheck(){var now=new Date(),ch=false;D.rem.forEach(function(x){if(x.off)return;var p=rmPrev(x,now);if(!p)return;var t=p.getTime();if((x.lf||0)>=t)return;x.lf=t;ch=true;if(now-p<6*36e5)ring("🔔 "+x.t,x.n||"Reminder")});if(ch)save()}
+function alCheck(){var now=new Date(),k=dk(now)+pad(now.getHours())+pad(now.getMinutes());D.alarms.forEach(function(a){if(!a.on)return;var p=a.t.split(":");if(+p[0]===now.getHours()&&+p[1]===now.getMinutes()&&(!a.d||!a.d.length||a.d.indexOf(now.getDay())>=0)&&a.lf!==k){a.lf=k;save();ring("⏰ "+a.t,a.l||"Alarm")}})}
+var TT=null;
+function tick(){clearTimeout(TT);var d=new Date();$("clk").textContent=hhmm(d);$("dte").textContent=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});cdTick();alCheck();rmCheck();TT=setTimeout(tick,document.hidden?60000:(60-d.getSeconds())*1000+30)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();if(PAGE==="home")pHome();setTimeout(wsync,500)}});
+/* native: notifications + widget */
+function LN(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications}
+var WBP=null;
+function WB(){if(WBP)return WBP;try{if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())WBP=window.Capacitor.registerPlugin("WidgetBridge")}catch(e){}return WBP}
+function ninit(){var L=LN();if(!L)return;try{L.requestPermissions().then(function(){return L.createChannel({id:"work",name:"Alarms and reminders",importance:5,visibility:1,vibration:true})}).then(nsync).catch(function(){})}catch(e){}}
+function syncSoon(){if(!LN()&&!WB())return;clearTimeout(NT);NT=setTimeout(function(){nsync();wsync()},900)}
+function nsync(){var L=LN();if(!L)return;try{L.getPending().then(function(p){return p.notifications.length?L.cancel({notifications:p.notifications.map(function(n){return{id:n.id}})}):0}).then(function(){var a=[],now=new Date();
+ D.alarms.forEach(function(x,i){if(!x.on)return;var p=x.t.split(":"),b={title:"⏰ "+(x.l||"Alarm"),body:x.t,channelId:"work"};if(!x.d||!x.d.length)a.push(Object.assign({id:100+i*10},b,{schedule:{on:{hour:+p[0],minute:+p[1]},allowWhileIdle:true}}));else x.d.forEach(function(w){a.push(Object.assign({id:100+i*10+w},b,{schedule:{on:{weekday:w+1,hour:+p[0],minute:+p[1]},allowWhileIdle:true}}))})});
+ D.rem.forEach(function(x,i){if(x.off)return;var n=rmNext(x,now);if(!n)return;var sc={at:n,allowWhileIdle:true},ev={daily:"day",weekly:"week",monthly:"month",yearly:"year"}[x.r];if(ev)sc.every=ev;a.push({id:1000+i,title:"🔔 "+x.t,body:x.n||"Reminder",channelId:"work",schedule:sc})});
+ D.tasks.forEach(function(x,i){if(x.d||!x.u||!x.tm)return;var n=tdDue(x);if(n>now)a.push({id:2000+i,title:"✅ "+x.t,body:"Task due now",channelId:"work",schedule:{at:n,allowWhileIdle:true}})});
+ return a.length?L.schedule({notifications:a}):0}).catch(function(){})}catch(e){}}
+function wsync(){var W=WB();if(!W)return;try{var s=stats(),A=agenda(),now=Date.now(),r=A.filter(function(a){return a.p==="rem"&&a.t>now})[0],al=A.filter(function(a){return a.p==="alarm"&&a.t>now})[0];
+ W.update({t:"work · "+new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}),cnt:"✅ "+s.tasks+" task"+(s.tasks===1?"":"s")+"   🔔 "+s.rem+" reminder"+(s.rem===1?"":"s")+"   ⏰ "+s.al+" alarm"+(s.al===1?"":"s"),r:r?"🔔 "+r.s+" · "+new Date(r.t).toLocaleDateString(undefined,{weekday:"short"})+" "+hhmm(new Date(r.t)):"🔔 No reminders",rt:String(r?r.t:0),a:al?"⏰ "+al.s+" · "+new Date(al.t).toLocaleDateString(undefined,{weekday:"short"})+" "+hhmm(new Date(al.t)):"⏰ No alarms",at:String(al?al.t:0)}).catch(function(){})}catch(e){}}
+/* tabs */
+var MI=[["home","🏠","Home"],["tasks","✅","Tasks"],["rem","🔔","Reminders"],["alarm","⏰","Alarms"],["notes","📝","Notes"]];
+$("tabs").innerHTML=MI.map(function(x){return '<button data-p="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("");
+function tabs(){document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.p===PAGE)})}
+$("tabs").onclick=$("hbtns").onclick=function(e){var b=e.target.closest("[data-p]");if(b)go(b.dataset.p)};
+function go(p){PAGE=p;window.scrollTo(0,0);({home:pHome,tasks:pTasks,rem:pRem,alarm:pAl,notes:pNotes,bin:pBin,set:pSet})[p]();tabs()}
+/* home */
+function pHome(){PAGE="home";var s=stats(),A=agenda().slice(0,8);
+ V('<div class="card"><div class="big">'+new Date().toLocaleDateString(undefined,{weekday:"long"})+'</div><div class="sub" style="font-size:15px">'+new Date().toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})+'</div></div><div class="tiles">'+[["tasks","✅",s.tasks,"Tasks to do"],["rem","🔔",s.rem,"Reminders"],["alarm","⏰",s.al,"Alarms on"],["notes","📝",s.nt,"Notes"]].map(function(x){return '<button class="tile" data-p="'+x[0]+'"><span style="font-size:20px">'+x[1]+'</span><span class="big">'+x[2]+'</span><span class="sub">'+x[3]+'</span></button>'}).join("")+'</div><div class="card"><div class="sub" style="margin-bottom:4px">Coming up</div>'+(A.length?A.map(function(a){return '<div class="srow" data-p="'+a.p+'"><div class="grow"><div class="name">'+a.i+" "+esc(a.s)+'</div><div class="sub">'+a.w+'</div></div><div class="sub" style="text-align:right;color:var(--ink)" data-cd="'+a.t+'">'+(a.t<=Date.now()?"Overdue":left(a.t-Date.now()))+'</div></div>'}).join(""):'<div class="sub">Nothing coming up. Add a task, reminder or alarm.</div>')+'</div>');
+ var p=$("pg");p.oninput=p.onchange=null;p.onclick=function(e){var b=e.target.closest("[data-p]");if(b)go(b.dataset.p)}}
+/* tasks */
+var TF="all";
+function pTasks(){PAGE="tasks";var L=D.tasks.filter(function(x){return TF==="all"||(TF==="done")===!!x.d}).sort(function(a,b){return(a.d?1:0)-(b.d?1:0)||((a.u||"9")+(a.tm||"")<(b.u||"9")+(b.tm||"")?-1:1)}),now=Date.now(),dn=D.tasks.filter(function(x){return x.d});
+ V('<h2>Tasks</h2><div class="card">'+I("tt","New task")+'<div class="g2">'+I("tu","","date")+I("th","","time")+'</div><div class="sub" style="margin-top:6px"><b id="tuw"></b> Due date and time are optional.</div><button id="tadd" style="width:100%;margin-top:10px">Add task</button></div><div class="chips">'+[["all","All"],["open","To do"],["done","Done"]].map(function(x){return '<button class="chip'+(TF===x[0]?" on":"")+'" data-tf="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'+(L.length?L.map(function(x){var due=x.u?tdDue(x):null,od=due&&!x.d&&due.getTime()<now;return '<div class="card row'+(x.d?" done":"")+'"><input type="checkbox" class="chk" data-c="'+x.id+'"'+(x.d?" checked":"")+'><div class="grow"><div class="name">'+esc(x.t)+'</div>'+(due?'<div class="sub" style="'+(od?"color:var(--red)":"")+'">'+(od?"Overdue · ":"Due ")+dlabel(due)+(x.tm?" "+hhmm(due):"")+'</div>':"")+'</div><button class="x" data-x="'+x.id+'" aria-label="Remove task"></button></div>'}).join("")+(dn.length?'<button class="ghost" id="tclr" style="width:100%">Remove all done tasks</button>':""):'<div class="empty">Nothing here yet.</div>'));
+ var p=$("pg");p.oninput=null;p.onchange=function(e){if(e.target.id==="tu")$("tuw").textContent=dayName(e.target.value)};
+ p.onclick=function(e){var t=e.target,d=t.dataset;
+  if(t.id==="tadd"){var v=$("tt").value.trim();if(!v){say("Type a task.");return}D.tasks.push({id:uid(),t:v,u:$("tu").value,tm:$("tu").value?$("th").value:"",d:false});save();pTasks()}
+  else if(d.tf){TF=d.tf;pTasks()}
+  else if(d.c){D.tasks.find(function(x){return x.id===d.c}).d=t.checked;save();pTasks()}
+  else if(d.x){var x=D.tasks.find(function(z){return z.id===d.x});if(x)ask("Remove the task "+x.t+"? You can restore it from the Recycle bin.",function(){trash("tk",x.t,x);D.tasks=D.tasks.filter(function(z){return z.id!==x.id});save();pTasks()})}
+  else if(t.id==="tclr")ask("Remove "+dn.length+" done tasks?",function(){trash("tks","Done tasks ("+dn.length+")",dn);D.tasks=D.tasks.filter(function(z){return !z.d});save();pTasks()})}}
+/* reminders */
+function pRem(){PAGE="rem";var now=new Date(),L=D.rem.map(function(x){return{x:x,n:rmNext(x,now)}}).sort(function(a,b){return(a.n?a.n.getTime():9e15)-(b.n?b.n.getTime():9e15)}),td=dk();
+ V('<h2>Reminders</h2><div class="card">'+I("rt","What should I remind you?")+'<div class="g2">'+I("rd","","date",td)+I("rh","","time",ST.rt||"09:00")+'</div><div class="sub" style="margin-top:6px"><b id="rdw">'+dayName(td)+'</b></div><div class="g2"><select id="rr">'+RPT.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select>'+I("rn","Note (optional)")+'</div><button id="radd" style="width:100%;margin-top:12px">Add reminder</button></div>'
+ +(L.length?L.map(function(o){var x=o.x,rp=RPT.filter(function(z){return z[0]===x.r})[0][1];return '<div class="card row'+(x.off?" done":"")+'"><div class="grow"><div class="name">'+esc(x.t)+'</div><div class="sub">'+wd(pdt(x.d))+" · "+x.tm+" · "+rp+(x.n?" · "+esc(x.n):"")+'</div><div class="sub" style="color:var(--ink);font-weight:600"'+(o.n&&!x.off?' data-cd="'+o.n.getTime()+'"':"")+'>'+(o.n&&!x.off?left(o.n.getTime()-now.getTime()):o.n?"Off":"Passed")+'</div></div><label class="sw"><input type="checkbox" data-ro="'+x.id+'"'+(x.off?"":" checked")+'><b></b></label><button class="x" data-x="'+x.id+'" aria-label="Remove reminder"></button></div>'}).join(""):'<div class="empty">No reminders yet.</div>'));
+ var p=$("pg");p.oninput=null;
+ p.onchange=function(e){var t=e.target;if(t.id==="rd")$("rdw").textContent=dayName(t.value);if(t.dataset.ro){D.rem.find(function(z){return z.id===t.dataset.ro}).off=!t.checked;save();pRem()}};
+ p.onclick=function(e){var t=e.target;
+  if(t.id==="radd"){var n=$("rt").value.trim(),d=$("rd").value,h=$("rh").value;if(!n||!d||!h){say("Enter a title, a date and a time.");return}var x={id:uid(),t:n,d:d,tm:h,r:$("rr").value,n:$("rn").value.trim(),off:false,lf:0},pv=rmPrev(x,new Date());x.lf=pv?pv.getTime():0;D.rem.push(x);save();pRem()}
+  else if(t.dataset.x){var y=D.rem.find(function(z){return z.id===t.dataset.x});if(y)ask("Remove the reminder "+y.t+"? You can restore it from the Recycle bin.",function(){trash("rm",y.t,y);D.rem=D.rem.filter(function(z){return z.id!==y.id});save();pRem()})}}}
+/* alarms */
+var ALD=[];
+function dtext(d){return!d||!d.length||d.length===7?"Every day":d.slice().sort().map(function(i){return DN[i]}).join(" ")}
+function pAl(){PAGE="alarm";var now=new Date(),L=D.alarms.map(function(a){return{a:a,n:alNext(a,now)}}).sort(function(x,y){return(x.a.t<y.a.t?-1:1)});
+ V('<h2>Alarms</h2><div class="card"><div class="row">'+I("at","","time","07:00")+I("al","Label (optional)",null,"")+'</div><div class="sub" style="margin-top:10px">Repeat on (none selected = every day)</div><div class="chips" style="margin:6px 0 0">'+[1,2,3,4,5,6,0].map(function(i){return '<button class="chip day'+(ALD.indexOf(i)>=0?" on":"")+'" data-dy="'+i+'">'+DN[i].charAt(0)+'</button>'}).join("")+'</div><button id="aadd" style="width:100%;margin-top:12px">Add alarm</button></div>'
+ +(L.length?L.map(function(o){var a=o.a;return '<div class="card row'+(a.on?"":" done")+'"><div class="grow"><div class="big">'+hhmm(new Date(2000,0,1,+a.t.split(":")[0],+a.t.split(":")[1]))+'</div><div class="sub">'+esc(a.l||"Alarm")+" · "+dtext(a.d)+'</div><div class="sub" style="color:var(--ink);font-weight:600"'+(a.on&&o.n?' data-cd="'+o.n.getTime()+'"':"")+'>'+(a.on&&o.n?"rings "+left(o.n.getTime()-now.getTime()):"Off")+'</div></div><label class="sw"><input type="checkbox" data-ao="'+a.id+'"'+(a.on?" checked":"")+'><b></b></label><button class="x" data-x="'+a.id+'" aria-label="Remove alarm"></button></div>'}).join(""):'<div class="empty">No alarms yet.</div>'));
+ var p=$("pg");p.oninput=null;
+ p.onchange=function(e){var t=e.target;if(t.dataset.ao){D.alarms.find(function(z){return z.id===t.dataset.ao}).on=t.checked;save();pAl()}};
+ p.onclick=function(e){var t=e.target,d=t.dataset;
+  if(d.dy!=null){var i=+d.dy,k=ALD.indexOf(i);if(k>=0)ALD.splice(k,1);else ALD.push(i);t.classList.toggle("on")}
+  else if(t.id==="aadd"){var tm=$("at").value;if(!tm){say("Pick a time.");return}unlock();D.alarms.push({id:uid(),t:tm,l:$("al").value.trim(),d:ALD.slice(),on:true,lf:""});ALD=[];save();pAl()}
+  else if(d.x){var y=D.alarms.find(function(z){return z.id===d.x});if(y)ask("Remove the "+y.t+" alarm? You can restore it from the Recycle bin.",function(){trash("al",y.t+" "+(y.l||"Alarm"),y);D.alarms=D.alarms.filter(function(z){return z.id!==y.id});save();pAl()})}}}
+/* lock (PIN) for protected notes */
+var K=null,FA=0,LK=0,VK="work_vault";
+function b2(a){var s="";new Uint8Array(a).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function ub(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function dkey(p,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]).then(function(m){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:200000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
+function enc(t){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},K,new TextEncoder().encode(t)).then(function(c){return b2(iv)+"."+b2(c)})}
+function dec(s){var p=s.split(".");return crypto.subtle.decrypt({name:"AES-GCM",iv:ub(p[0])},K,ub(p[1])).then(function(b){return new TextDecoder().decode(b)})}
+function vget(){try{return JSON.parse(localStorage.getItem(VK))}catch(e){return null}}
+function vput(o){try{localStorage.setItem(VK,JSON.stringify(o))}catch(e){say("Could not save")}}
+function needKey(cb,back){if(K)cb();else lockScreen(cb,back)}
+function lockScreen(cb,back){var raw=vget(),su=!raw;
+ V('<div class="card"><div class="name">'+(su?"Create your PIN or password":"Enter your PIN or password")+'</div><div class="sub">'+(su?"It locks your protected notes. If you forget it they cannot be recovered. Use at least 4 characters.":"Protected notes stay encrypted on this phone.")+'</div><input id="lp" type="password" autocomplete="off" placeholder="PIN or password" style="margin-top:10px">'+(su?'<input id="lp2" type="password" autocomplete="off" placeholder="Repeat it" style="margin-top:10px">':"")+'<div id="lerr" class="sub" style="color:var(--red);margin-top:8px"></div><div class="g2"><button id="lgo">'+(su?"Create":"Unlock")+'</button>'+(back?'<button class="ghost" id="lback">Cancel</button>':"")+'</div></div>');
+ var p=$("pg");p.oninput=p.onchange=null;
+ p.onclick=function(e){if(e.target.id==="lback")back();else if(e.target.id==="lgo")go2()};
+ function go2(){var pw=$("lp").value,er=$("lerr");
+  if(Date.now()<LK){er.textContent="Too many tries. Wait 30 seconds.";return}
+  if(su){if(pw.length<4){er.textContent="Use at least 4 characters.";return}if(pw!==$("lp2").value){er.textContent="They do not match.";return}
+   var salt=crypto.getRandomValues(new Uint8Array(16));
+   dkey(pw,salt).then(function(k){K=k;return enc("ok")}).then(function(c){vput({s:b2(salt),c:c})}).then(function(){cb()}).catch(function(){K=null;er.textContent="Something went wrong."})}
+  else dkey(pw,ub(raw.s)).then(function(k){K=k;return dec(raw.c)}).then(function(v){if(v!=="ok")throw 0;FA=0;cb()}).catch(function(){K=null;if(++FA>=5){LK=Date.now()+30000;FA=0}er.textContent="Wrong PIN or password."})}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)K=null});
+/* notes */
+var W=null,NF="",NQ="";
+function pNotes(){PAGE="notes";W=null;V('<h2>Notes</h2><div class="card row">'+I("nq","Search notes",null,NQ)+'<button id="nnew">+ New</button></div><div class="chips" id="nfc"></div><div id="nlist"></div>');nFill();
+ var p=$("pg");p.onchange=null;
+ p.onclick=function(e){var t=e.target,c=t.closest("[data-o]");
+  if(t.id==="nnew"){W={id:uid(),t:"",f:NF,b:"",l:false};nEdit()}
+  else if(t.classList.contains("chip")&&t.dataset.f!=null){NF=t.dataset.f;nFill()}
+  else if(t.dataset.nx){var n=D.notes.find(function(z){return z.id===t.dataset.nx});if(n)ask("Remove the note "+n.t+"? You can restore it from the Recycle bin.",function(){trash("nt",n.t,n);D.notes=D.notes.filter(function(z){return z.id!==n.id});save();nFill()})}
+  else if(c)nOpen(c.dataset.o)};
+ p.oninput=function(e){if(e.target.id==="nq"){NQ=e.target.value;nFill()}}}
+function nFill(){var fs=[],q=NQ.toLowerCase();D.notes.forEach(function(n){if(n.f&&fs.indexOf(n.f)<0)fs.push(n.f)});if(NF&&fs.indexOf(NF)<0)NF="";
+ $("nfc").innerHTML=[""].concat(fs).map(function(f){return '<button class="chip'+(NF===f?" on":"")+'" data-f="'+esc(f)+'">'+(f?esc(f):"All")+'</button>'}).join("");
+ var L=D.notes.filter(function(n){if(NF&&n.f!==NF)return false;if(!q)return true;return(n.t+" "+n.f+(n.l?"":" "+n.b)).toLowerCase().indexOf(q)>=0});
+ $("nlist").innerHTML=L.length?L.map(function(n){return '<div class="card row" data-o="'+n.id+'"><div class="grow"><div class="name">'+(n.l?"🔒 ":"")+esc(n.t)+'</div><div class="sub">'+(n.f?esc(n.f)+" · ":"")+(n.l?"Protected":esc(n.b.slice(0,70)))+'</div></div><button class="x" data-nx="'+n.id+'" aria-label="Remove note"></button></div>'}).join(""):'<div class="empty">No notes found.</div>'}
+function nOpen(id){var n=D.notes.find(function(x){return x.id===id});if(!n)return;
+ if(!n.l){W={id:n.id,t:n.t,f:n.f,b:n.b,l:false};nEdit();return}
+ needKey(function(){dec(n.z).then(function(s){W={id:n.id,t:n.t,f:n.f,b:JSON.parse(s).b,l:true};nEdit()}).catch(function(){say("Could not open this note.")})},pNotes)}
+function nSync(){if(!$("nt"))return;W.t=$("nt").value.trim();W.f=$("nf").value.trim();W.b=$("nb").value}
+function nEdit(){V('<button class="ghost" id="nback">&lsaquo; All notes</button><div class="card" style="margin-top:10px">'+I("nt","Title",null,W.t)+'<div style="height:10px"></div>'+I("nf","Folder (optional)",null,W.f)+'</div><div class="card"><textarea id="nb" rows="10" placeholder="Write here...">'+esc(W.b)+'</textarea></div><div class="g2" style="grid-template-columns:1fr 1fr 1fr"><button id="nsave">Save</button><button class="ghost" id="nlock">'+(W.l?"🔒 Protected":"Protect")+'</button><button class="ghost" id="ndel" style="color:var(--red);border-color:var(--red)">Remove</button></div>');
+ var p=$("pg");p.oninput=p.onchange=null;
+ p.onclick=function(e){var id=e.target.id;nSync();
+  if(id==="nback")pNotes();
+  else if(id==="nlock"){if(W.l){W.l=false;nEdit()}else needKey(function(){W.l=true;nEdit()},nEdit)}
+  else if(id==="ndel"){var n=D.notes.find(function(x){return x.id===W.id});if(!n){pNotes();return}ask("Remove the note "+n.t+"? You can restore it from the Recycle bin.",function(){trash("nt",n.t,n);D.notes=D.notes.filter(function(x){return x.id!==n.id});save();pNotes()})}
+  else if(id==="nsave"){if(!W.t)W.t="Untitled";var r={id:W.id,t:W.t,f:W.f,b:W.b,l:W.l,z:""};
+   function put(){var k=D.notes.findIndex(function(x){return x.id===r.id});if(k<0)D.notes.unshift(r);else D.notes[k]=r;save();pNotes()}
+   if(W.l){if(!K){say("Unlock first.");return}enc(JSON.stringify({b:W.b})).then(function(z){r.z=z;r.b="";put()})}else put()}}}
+/* settings */
+function sr(l,c,s){return '<div class="srow"><div class="grow"><div class="name" style="font-size:16px">'+l+'</div>'+(s?'<div class="sub">'+s+'</div>':"")+'</div>'+c+'</div>'}
+function sw(id,on){return '<label class="sw"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><b></b></label>'}
+function applyTheme(){var l=ST.th==="light";document.documentElement.setAttribute("data-t",l?"light":"dark");document.documentElement.style.colorScheme=l?"light":"dark";document.querySelector('meta[name="theme-color"]').content=l?"#ffffff":"#000000"}
+function pSet(){PAGE="set";var s=ST;
+ V('<h2>Settings</h2><div class="card">'+sr("Theme",'<div class="chips" style="margin:0"><button class="chip'+(s.th==="light"?"":" on")+'" data-th="dark">Black</button><button class="chip'+(s.th==="light"?" on":"")+'" data-th="light">White</button></div>')+sr("Time format",'<select id="stf"><option value="">Auto</option><option value="12">12-hour</option><option value="24">24-hour</option></select>')+sr("Default reminder time",'<input id="srt" type="time" value="'+(s.rt||"09:00")+'" style="width:120px">')+sr("Tap feedback",sw("shap",s.hap!==false),"tiny vibration on taps")+'</div><h2>Alarm sound</h2><div class="card">'+sr("Sound",'<select id="sn">'+[["beep","Beep"],["chime","Chime"],["siren","Siren"],["soft","Soft pulse"]].map(function(x){return '<option value="'+x[0]+'"'+((s.tone||"beep")===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select>')+'<div class="srow" style="display:block"><div class="name" style="font-size:16px">Volume</div><input id="sv" type="range" min="0" max="100" value="'+(s.vol==null?80:s.vol)+'" style="margin-top:8px;padding:0;border:0"></div>'+sr("Vibrate",sw("svb",s.vib!==false))+'<button id="stest" style="width:100%;margin-top:12px">Test sound</button></div>');
+ $("stf").value=s.tf||"";var p=$("pg");
+ p.onclick=function(e){var t=e.target;if(t.dataset.th){s.th=t.dataset.th;save();applyTheme();pSet()}else if(t.id==="stest")beep()};
+ p.oninput=function(e){var t=e.target;if(t.id==="sv"){s.vol=+t.value;save()}};
+ p.onchange=function(e){var t=e.target;if(t.id==="sn")s.tone=t.value;else if(t.id==="svb")s.vib=t.checked;else if(t.id==="shap")s.hap=t.checked;else if(t.id==="stf"){s.tf=t.value;tick()}else if(t.id==="srt")s.rt=t.value||"09:00";else return;save()}}
+/* start */
+applyTheme();tick();pHome();setTimeout(function(){ninit();wsync()},1200);
+</script>
+</body>
+</html>
