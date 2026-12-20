@@ -1,0 +1,39 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p www && cp index.html www/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: npx cap add android
+      - run: pip install pillow
+      - run: python3 icons.py
+      - run: sed -i 's#</manifest>#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.USE_EXACT_ALARM"/><uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/></manifest>#' android/app/src/main/AndroidManifest.xml
+      - run: python3 widget.py add
+      - run: npx cap sync android
+      - id: wb
+        continue-on-error: true
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - if: steps.wb.outcome == 'failure'
+        run: |
+          python3 widget.py remove
+          cd android && ./gradlew assembleDebug
+      - run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/
+          if [ "${{ steps.wb.outcome }}" = "success" ]; then echo "Widget: included" > out/widget-status.txt; else echo "Widget: FAILED to build - app built without the widget" > out/widget-status.txt; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: work-apk
+          path: out
