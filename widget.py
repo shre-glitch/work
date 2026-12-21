@@ -9,9 +9,10 @@ RES = os.path.join(BASE, "res")
 MANIFEST = os.path.join(BASE, "AndroidManifest.xml")
 START = "<!-- work-widget-start -->"
 END = "<!-- work-widget-end -->"
+LAYOUTS = ("widget_s", "widget_row", "widget_sq", "widget_work")
 FILES = [os.path.join(JDIR, n) for n in ("WidgetUtil.java", "WorkWidget.java", "WidgetBridge.java")] + [
-    os.path.join(RES, "layout", "widget_work.xml"), os.path.join(RES, "drawable", "widget_bg.xml"),
-    os.path.join(RES, "xml", "work_widget_info.xml")]
+    os.path.join(RES, "layout", n + ".xml") for n in LAYOUTS] + [
+    os.path.join(RES, "drawable", "widget_bg.xml"), os.path.join(RES, "xml", "work_widget_info.xml")]
 
 def w(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -41,12 +42,31 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
+import org.json.JSONObject;
 
 class WidgetUtil {
     static final String PREFS = "work_widget";
+
+    static String get(Context c, String k, String d) {
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String s = sp.getString(k, null);
+        if (s != null) {
+            return s;
+        }
+        try {
+            String j = c.getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE).getString("work_widget", null);
+            if (j != null) {
+                return new JSONObject(j).optString(k, d);
+            }
+        } catch (Exception e) {
+            return d;
+        }
+        return d;
+    }
 
     static long num(String s) {
         try {
@@ -68,15 +88,38 @@ class WidgetUtil {
     }
 
     static void fill(Context c, AppWidgetManager m, int[] ids) {
-        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String pkg = c.getPackageName();
         for (int id : ids) {
-            RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_work);
-            v.setTextViewText(R.id.w_t, sp.getString("t", "work"));
-            v.setTextViewText(R.id.w_cnt, sp.getString("cnt", "Open the app once to load"));
-            v.setTextViewText(R.id.w_r, sp.getString("r", ""));
-            v.setTextViewText(R.id.w_a, sp.getString("a", ""));
-            countdown(v, R.id.w_c1, num(sp.getString("rt", "0")));
-            countdown(v, R.id.w_c2, num(sp.getString("at", "0")));
+            Bundle o = m.getAppWidgetOptions(id);
+            int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
+            int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
+            RemoteViews v;
+            if (w < 110) {
+                v = new RemoteViews(pkg, R.layout.widget_s);
+                v.setTextViewText(R.id.w_s1, get(c, "s1", "-"));
+                v.setTextViewText(R.id.w_s2, get(c, "s2", "-"));
+                v.setTextViewText(R.id.w_s3, get(c, "s3", "-"));
+            } else if (h < 80) {
+                v = new RemoteViews(pkg, R.layout.widget_row);
+                v.setTextViewText(R.id.w_cs, get(c, "cs", "Open work once"));
+                countdown(v, R.id.w_c0, num(get(c, "nm", "0")));
+            } else if (w < 180) {
+                v = new RemoteViews(pkg, R.layout.widget_sq);
+                v.setTextViewText(R.id.w_t, get(c, "ts", "work"));
+                v.setTextViewText(R.id.w_l1, get(c, "l1", "Open work once"));
+                v.setTextViewText(R.id.w_l2, get(c, "l2", ""));
+                v.setTextViewText(R.id.w_l3, get(c, "l3", ""));
+                v.setTextViewText(R.id.w_nl, get(c, "nl", ""));
+                countdown(v, R.id.w_c0, num(get(c, "nm", "0")));
+            } else {
+                v = new RemoteViews(pkg, R.layout.widget_work);
+                v.setTextViewText(R.id.w_t, get(c, "t", "work"));
+                v.setTextViewText(R.id.w_cnt, get(c, "cnt", "Open work once to load"));
+                v.setTextViewText(R.id.w_r, get(c, "r", ""));
+                v.setTextViewText(R.id.w_a, get(c, "a", ""));
+                countdown(v, R.id.w_c1, num(get(c, "rt", "0")));
+                countdown(v, R.id.w_c2, num(get(c, "at", "0")));
+            }
             Intent in = new Intent(c, MainActivity.class);
             in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent pi = PendingIntent.getActivity(c, 0, in, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -92,11 +135,17 @@ provider = """package %(p)s;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
+import android.os.Bundle;
 
 public class WorkWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         WidgetUtil.fill(c, m, ids);
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle options) {
+        WidgetUtil.fill(c, m, new int[]{id});
     }
 }
 """ % {"p": PKG}
@@ -106,7 +155,6 @@ bridge = """package %(p)s;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -131,10 +179,7 @@ public class WidgetBridge extends Plugin {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, WorkWidget.class));
         if (ids != null && ids.length > 0) {
-            Intent i = new Intent(c, WorkWidget.class);
-            i.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-            i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
-            c.sendBroadcast(i);
+            WidgetUtil.fill(c, m, ids);
         }
         call.resolve();
     }
@@ -155,38 +200,50 @@ public class MainActivity extends BridgeActivity {
 }
 """ % {"p": PKG}
 
-layout = '''<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/w_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="12dp"
-    android:background="@drawable/widget_bg">
-    <TextView android:id="@+id/w_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end"/>
-    <TextView android:id="@+id/w_cnt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="13sp" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp" android:gravity="center_vertical">
-        <TextView android:id="@+id/w_r" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:textColor="#CCCCCC" android:maxLines="1" android:ellipsize="end"/>
-        <Chronometer android:id="@+id/w_c1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
-    </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp" android:gravity="center_vertical">
-        <TextView android:id="@+id/w_a" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:textColor="#CCCCCC" android:maxLines="1" android:ellipsize="end"/>
-        <Chronometer android:id="@+id/w_c2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
-    </LinearLayout>
-</LinearLayout>
-'''
+def tv(i, size, color, bold, top, w0=False):
+    return ('    <TextView android:id="@+id/%s" android:layout_width="%s" android:layout_height="wrap_content"%s '
+            'android:textSize="%dsp" android:textColor="%s"%s android:maxLines="1" android:ellipsize="end" android:layout_marginTop="%ddp"/>\n'
+            % (i, "0dp" if w0 else "match_parent", ' android:layout_weight="1"' if w0 else "", size, color, ' android:textStyle="bold"' if bold else "", top))
+
+def chrono(i, size):
+    return ('<Chronometer android:id="@+id/%s" android:layout_width="wrap_content" android:layout_height="wrap_content" '
+            'android:textSize="%dsp" android:textStyle="bold" android:textColor="#FFFFFF"/>' % (i, size))
+
+HEAD = ('<?xml version="1.0" encoding="utf-8"?>\n<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" '
+        'android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" '
+        'android:background="@drawable/widget_bg" %s>\n')
+
+def row(a, b, top):
+    return ('    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" '
+            'android:layout_marginTop="%ddp" android:gravity="center_vertical">\n        %s\n        %s\n    </LinearLayout>\n' % (top, a.strip(), b))
+
+layout_s = (HEAD % 'android:orientation="vertical" android:gravity="center" android:padding="4dp"'
+            + tv("w_s1", 12, "#FFFFFF", True, 0).replace("match_parent", "wrap_content")
+            + tv("w_s2", 12, "#FFFFFF", True, 2).replace("match_parent", "wrap_content")
+            + tv("w_s3", 12, "#FFFFFF", True, 2).replace("match_parent", "wrap_content") + "</LinearLayout>\n")
+layout_row = (HEAD % 'android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp"'
+              + tv("w_cs", 13, "#FFFFFF", True, 0, True) + "    " + chrono("w_c0", 13) + "\n</LinearLayout>\n")
+layout_sq = (HEAD % 'android:orientation="vertical" android:padding="10dp"'
+             + tv("w_t", 12, "#FFFFFF", True, 0) + tv("w_l1", 12, "#FFFFFF", False, 4) + tv("w_l2", 12, "#FFFFFF", False, 2)
+             + tv("w_l3", 12, "#FFFFFF", False, 2) + row(tv("w_nl", 11, "#CCCCCC", False, 0, True), chrono("w_c0", 12), 6) + "</LinearLayout>\n")
+layout_work = (HEAD % 'android:orientation="vertical" android:padding="12dp"'
+               + tv("w_t", 14, "#FFFFFF", True, 0) + tv("w_cnt", 13, "#FFFFFF", False, 4)
+               + row(tv("w_r", 12, "#CCCCCC", False, 0, True), chrono("w_c1", 13), 8)
+               + row(tv("w_a", 12, "#CCCCCC", False, 0, True), chrono("w_c2", 13), 4) + "</LinearLayout>\n")
 
 bg = ('<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">\n'
-      '    <solid android:color="#F2000000"/>\n    <corners android:radius="20dp"/>\n    <stroke android:width="1dp" android:color="#66FFFFFF"/>\n</shape>\n')
+      '    <solid android:color="#F2000000"/>\n    <corners android:radius="18dp"/>\n    <stroke android:width="1dp" android:color="#66FFFFFF"/>\n</shape>\n')
 
 info = ('<?xml version="1.0" encoding="utf-8"?>\n<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" '
-        'android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="180dp" android:minResizeHeight="80dp" '
-        'android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_work" '
+        'android:minWidth="110dp" android:minHeight="110dp" android:minResizeWidth="40dp" android:minResizeHeight="40dp" '
+        'android:targetCellWidth="2" android:targetCellHeight="2" '
+        'android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_sq" '
         'android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"/>\n')
 
 for name, text in (("WidgetUtil.java", util), ("WorkWidget.java", provider), ("WidgetBridge.java", bridge), ("MainActivity.java", main)):
     w(os.path.join(JDIR, name), text)
-w(os.path.join(RES, "layout", "widget_work.xml"), layout)
+for name, text in (("widget_s", layout_s), ("widget_row", layout_row), ("widget_sq", layout_sq), ("widget_work", layout_work)):
+    w(os.path.join(RES, "layout", name + ".xml"), text)
 w(os.path.join(RES, "drawable", "widget_bg.xml"), bg)
 w(os.path.join(RES, "xml", "work_widget_info.xml"), info)
 
