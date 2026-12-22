@@ -38,6 +38,7 @@ util = """package %(p)s;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -84,6 +85,14 @@ class WidgetUtil {
             v.setChronometer(viewId, SystemClock.elapsedRealtime() + (target - now), null, true);
         } else {
             v.setViewVisibility(viewId, View.GONE);
+        }
+    }
+
+    static void refreshAll(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, WorkWidget.class));
+        if (ids != null && ids.length > 0) {
+            fill(c, m, ids);
         }
     }
 
@@ -188,7 +197,10 @@ public class WidgetBridge extends Plugin {
 
 main = """package %(p)s;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -196,6 +208,18 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetBridge.class);
         super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        final Context c = getApplicationContext();
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                WidgetUtil.refreshAll(c);
+            }
+        }, 1500);
     }
 }
 """ % {"p": PKG}
